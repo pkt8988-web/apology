@@ -3,553 +3,190 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>For Priya Baby</title>
+  <meta name="theme-color" content="#170a19">
+  <title>Sunday, Kuchupuchu?</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #08060b;
-      --ink: #fff7fb;
-      --soft: #f8b7cc;
-      --rose: #ff5f93;
-      --wine: #7d143f;
-      --gold: #ffd276;
-      --glass: rgba(255, 247, 251, 0.09);
-      --glass-strong: rgba(255, 247, 251, 0.15);
-      --border: rgba(255, 255, 255, 0.18);
-      --shadow: 0 24px 90px rgba(255, 95, 147, 0.28);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      min-height: 100%;
-      margin: 0;
-    }
-
-    body {
-      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background:
-        radial-gradient(circle at 15% 12%, rgba(255, 95, 147, 0.2), transparent 28rem),
-        radial-gradient(circle at 90% 28%, rgba(255, 210, 118, 0.13), transparent 25rem),
-        linear-gradient(145deg, #08060b 0%, #170716 48%, #09070d 100%);
-      color: var(--ink);
-      overflow-x: hidden;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .page {
-      position: relative;
-      display: grid;
-      min-height: 100svh;
-      place-items: center;
-      padding: 24px;
-      isolation: isolate;
-    }
-
-    .stars,
-    .hearts {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .stars span,
-    .hearts span {
-      position: absolute;
-      display: block;
-      border-radius: 999px;
-    }
-
-    .stars span {
-      width: 3px;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 0 14px rgba(255, 255, 255, 0.62);
-      animation: twinkle 3.5s ease-in-out infinite;
-    }
-
-    .hearts span {
-      width: 13px;
-      height: 13px;
-      color: rgba(255, 146, 179, 0.7);
-      font-size: 18px;
-      animation: float-heart 9s linear infinite;
-    }
-
-    .hearts span::before {
-      content: "\2665";
-    }
-
-    .scene {
-      width: min(100%, 480px);
-      min-height: min(720px, calc(100svh - 48px));
-      display: grid;
-      align-content: center;
-      gap: 22px;
-      text-align: center;
-    }
-
-    .card {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: clamp(22px, 7vw, 38px);
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.055));
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(120deg, transparent 0 24%, rgba(255, 255, 255, 0.16) 46%, transparent 68%),
-        radial-gradient(circle at 50% 0%, rgba(255, 95, 147, 0.25), transparent 50%);
-      opacity: 0.9;
-      transform: translateX(-120%);
-      animation: shimmer 6s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    .content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      margin: 0 0 12px;
-      color: var(--soft);
-      font-size: clamp(1rem, 4vw, 1.16rem);
-      font-weight: 500;
-      opacity: 0;
-      transform: translateY(12px);
-      animation: rise 0.8s ease forwards;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(2.45rem, 13vw, 4.8rem);
-      line-height: 0.95;
-      letter-spacing: 0;
-      text-wrap: balance;
-      opacity: 0;
-      transform: translateY(16px) scale(0.98);
-      animation: rise 0.9s ease 0.28s forwards;
-    }
-
-    .message {
-      margin: 22px auto 0;
-      max-width: 32ch;
-      color: rgba(255, 247, 251, 0.88);
-      font-size: clamp(1.08rem, 4.6vw, 1.35rem);
-      line-height: 1.65;
-      opacity: 0;
-      transform: translateY(16px);
-      animation: rise 0.9s ease 0.72s forwards;
-    }
-
-    .tiny {
-      margin: 18px 0 0;
-      color: rgba(255, 247, 251, 0.66);
-      font-size: 0.98rem;
-      opacity: 0;
-      animation: fade-in 0.9s ease 1.2s forwards;
-    }
-
-    .actions {
-      position: relative;
-      min-height: 120px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-top: 6px;
-    }
-
-    .btn {
-      min-width: 132px;
-      min-height: 52px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
-      touch-action: manipulation;
-    }
-
-    .btn:focus-visible {
-      outline: 3px solid rgba(255, 210, 118, 0.8);
-      outline-offset: 3px;
-    }
-
-    .yes {
-      background: linear-gradient(135deg, var(--rose), #ff8fb4);
-      box-shadow: 0 14px 34px rgba(255, 95, 147, 0.35);
-      font-weight: 700;
-    }
-
-    .yes:hover,
-    .yes:active {
-      transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 18px 45px rgba(255, 95, 147, 0.44);
-    }
-
-    .no {
-      position: relative;
-      background: var(--glass);
-      color: rgba(255, 247, 251, 0.86);
-    }
-
-    .no.is-floating {
-      position: absolute;
-      left: var(--no-x, 50%);
-      top: var(--no-y, 50%);
-      transform: translate(-50%, -50%);
-    }
-
-    .no:hover,
-    .no:active {
-      border-color: rgba(255, 210, 118, 0.58);
-      background: var(--glass-strong);
-    }
-
-    .reaction {
-      min-height: 34px;
-      color: var(--gold);
-      font-size: 0.98rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .reaction.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .final {
-      display: none;
-      position: relative;
-      z-index: 1;
-      place-items: center;
-      gap: 20px;
-      min-height: 430px;
-      text-align: center;
-    }
-
-    .page.accepted .intro {
-      animation: leave 0.5s ease forwards;
-    }
-
-    .page.accepted .final {
-      display: grid;
-      animation: final-pop 0.75s cubic-bezier(.2, .95, .25, 1.12) forwards;
-    }
-
-    .moon {
-      width: 112px;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 38% 32%, #fff8d8 0 20%, #ffdb85 21% 47%, #f68aae 48% 100%);
-      box-shadow:
-        0 0 42px rgba(255, 210, 118, 0.36),
-        0 0 86px rgba(255, 95, 147, 0.26);
-      animation: pulse 2.2s ease-in-out infinite;
-    }
-
-    .moon span {
-      font-size: 48px;
-      transform: translateY(-2px);
-    }
-
-    .final h2 {
-      margin: 0;
-      max-width: 11ch;
-      font-size: clamp(2.2rem, 11vw, 4.2rem);
-      line-height: 1.02;
-      letter-spacing: 0;
-      text-wrap: balance;
-    }
-
-    .final p {
-      margin: 0;
-      max-width: 34ch;
-      color: rgba(255, 247, 251, 0.78);
-      font-size: clamp(1rem, 4vw, 1.18rem);
-      line-height: 1.6;
-    }
-
-    .spark {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--gold);
-      pointer-events: none;
-      animation: burst 0.8s ease-out forwards;
-    }
-
-    @keyframes rise {
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes fade-in {
-      to {
-        opacity: 1;
-      }
-    }
-
-    @keyframes shimmer {
-      0%, 52% {
-        transform: translateX(-120%);
-      }
-      100% {
-        transform: translateX(120%);
-      }
-    }
-
-    @keyframes twinkle {
-      0%, 100% {
-        opacity: 0.28;
-        transform: scale(0.8);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.18);
-      }
-    }
-
-    @keyframes float-heart {
-      from {
-        transform: translateY(104vh) rotate(0deg);
-        opacity: 0;
-      }
-      12%, 78% {
-        opacity: 0.72;
-      }
-      to {
-        transform: translateY(-12vh) rotate(18deg);
-        opacity: 0;
-      }
-    }
-
-    @keyframes leave {
-      to {
-        opacity: 0;
-        transform: translateY(-18px) scale(0.98);
-        filter: blur(4px);
-      }
-    }
-
-    @keyframes final-pop {
-      from {
-        opacity: 0;
-        transform: translateY(28px) scale(0.92);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes pulse {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.06);
-      }
-    }
-
-    @keyframes burst {
-      to {
-        opacity: 0;
-        transform: translate(var(--sx), var(--sy)) scale(0.2);
-      }
-    }
-
-    @media (max-width: 420px) {
-      .page {
-        padding: 16px;
-      }
-
-      .scene {
-        min-height: calc(100svh - 32px);
-        gap: 16px;
-      }
-
-      .card {
-        border-radius: 20px;
-      }
-
-      .actions {
-        min-height: 150px;
-      }
-
-      .btn {
-        width: min(100%, 220px);
-      }
-
-      .no.is-floating {
-        width: auto;
-        min-width: 118px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
+    :root { --night:#170a19; --ink:#fff8fc; --pink:#ff6f9d; --blush:#ffc2d6; --yellow:#ffdc8a; --glass:rgba(255,248,252,.1); --line:rgba(255,248,252,.24); }
+    * { box-sizing:border-box; }
+    html,body { min-height:100%; margin:0; }
+    body { overflow-x:hidden; background:#170a19; color:var(--ink); font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif; }
+    button { font:inherit; }
+    .page { position:relative; display:grid; min-height:100svh; place-items:center; padding:22px; isolation:isolate; }
+    .sky,.hearts { position:fixed; z-index:-1; inset:0; overflow:hidden; pointer-events:none; }
+    .sky span { position:absolute; width:3px; height:3px; border-radius:50%; background:rgba(255,255,255,.85); box-shadow:0 0 12px rgba(255,255,255,.55); animation:twinkle 3.6s ease-in-out infinite; }
+    .hearts span { position:absolute; bottom:-40px; color:rgba(255,145,181,.62); font-size:19px; animation:float 10s linear infinite; }
+    .scene { width:min(100%,520px); text-align:center; }
+    .note { position:relative; overflow:hidden; padding:clamp(30px,9vw,55px) clamp(20px,7vw,46px); border:1px solid var(--line); border-radius:22px; background:linear-gradient(rgba(23,10,25,.43),rgba(23,10,25,.7)),url("neha-background.png") center 35%/cover no-repeat; box-shadow:0 22px 80px rgba(255,80,142,.18); }
+    .note::before { position:absolute; top:0; left:50%; width:90px; height:4px; content:""; border-radius:0 0 8px 8px; background:var(--pink); transform:translateX(-50%); }
+    .hello { margin:0 0 13px; color:var(--blush); font-size:clamp(1rem,4vw,1.2rem); font-weight:600; }
+    h1 { max-width:100%; margin:0 auto; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.75rem,9.5vw,4.4rem); font-weight:700; line-height:.98; letter-spacing:0; text-wrap:balance; }
+    h1 strong { color:var(--pink); font-weight:inherit; }
+    .kuchupuchu { display:inline-block; white-space:nowrap; }
+    .subtext { max-width:29ch; margin:24px auto 0; color:rgba(255,248,252,.82); font-size:clamp(1.05rem,4.4vw,1.25rem); line-height:1.55; }
+    .actions { position:relative; min-height:152px; display:flex; align-items:center; justify-content:center; gap:14px; margin-top:27px; }
+    .button { min-width:130px; min-height:54px; padding:12px 18px; border:1px solid var(--line); border-radius:999px; color:var(--ink); cursor:pointer; font-size:1.05rem; font-weight:800; transition:transform 180ms ease,background 180ms ease,box-shadow 180ms ease; touch-action:manipulation; }
+    .button:focus-visible { outline:3px solid var(--yellow); outline-offset:4px; }
+    .yes { background:var(--pink); box-shadow:0 12px 30px rgba(255,111,157,.38); }
+    .yes:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 18px 38px rgba(255,111,157,.5); }
+    .no { background:rgba(255,248,252,.08); }
+    .no.fleeing { position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); }
+    .convince { min-height:52px; margin:2px auto 0; color:var(--yellow); font-size:1rem; font-weight:600; line-height:1.45; opacity:0; transform:translateY(7px); transition:opacity 200ms ease,transform 200ms ease; }
+    .convince.show { opacity:1; transform:translateY(0); }
+    .answer { display:none; position:relative; overflow:hidden; padding:clamp(30px,9vw,55px) clamp(20px,7vw,46px); border:1px solid var(--line); border-radius:22px; background:linear-gradient(rgba(23,10,25,.43),rgba(23,10,25,.7)),url("neha-background.png") center 35%/cover no-repeat; box-shadow:0 22px 80px rgba(255,80,142,.18); animation:appear 650ms cubic-bezier(.2,.9,.2,1.15) both; }
+    .page.accepted .question-box { display:none; }
+    .page.accepted .answer { display:block; }
+    .page.confirming .answer { display:none; }
+    .page.confirming .whatsapp-confirmation { display:block; }
+    .heart-mark { display:grid; width:104px; height:104px; place-items:center; margin:0 auto 25px; border-radius:50%; background:var(--pink); box-shadow:0 0 0 12px rgba(255,111,157,.16),0 18px 42px rgba(255,111,157,.33); font-size:44px; animation:beat 1.7s ease-in-out infinite; }
+    .answer h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.5rem,11vw,4.4rem); line-height:1; letter-spacing:0; }
+    .answer p { max-width:32ch; margin:18px auto 0; color:rgba(255,248,252,.83); font-size:clamp(1rem,4vw,1.2rem); line-height:1.6; }
+    .little-line { margin-top:28px !important; color:var(--yellow) !important; font-weight:700; }
+    .date-options { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:20px; }
+    .date-option { min-height:45px; padding:9px 13px; border:1px solid var(--line); border-radius:999px; background:rgba(255,248,252,.08); color:var(--ink); cursor:pointer; font-weight:700; transition:transform 160ms ease,background 160ms ease; }
+    .date-option:hover { transform:translateY(-2px); background:rgba(255,248,252,.16); }
+    .date-option[aria-pressed="true"] { background:var(--yellow); border-color:var(--yellow); color:#35112f; }
+    .date-option:focus-visible { outline:3px solid var(--pink); outline-offset:3px; }
+    .selection-note { min-height:25px; margin-top:15px !important; color:var(--blush) !important; font-size:.98rem !important; font-weight:700; }
+    .confirmation-button { margin-top:21px; background:var(--pink); box-shadow:0 12px 28px rgba(255,111,157,.32); }
+    .whatsapp-confirmation { display:none; position:relative; overflow:hidden; padding:clamp(30px,9vw,55px) clamp(20px,7vw,46px); border:1px solid var(--line); border-radius:22px; background:linear-gradient(rgba(23,10,25,.43),rgba(23,10,25,.7)),url("neha-background.png") center 35%/cover no-repeat; box-shadow:0 22px 80px rgba(255,80,142,.18); animation:appear 650ms cubic-bezier(.2,.9,.2,1.15) both; }
+    .whatsapp-confirmation h2 { margin:0; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.5rem,11vw,4.4rem); line-height:1; }
+    .whatsapp-confirmation p { max-width:30ch; margin:17px auto 0; color:rgba(255,248,252,.83); font-size:clamp(1rem,4vw,1.18rem); line-height:1.55; }
+    .whatsapp-button { display:inline-grid; width:82px; height:82px; place-items:center; margin-top:25px; border:0; border-radius:50%; background:#25d366; box-shadow:0 12px 28px rgba(37,211,102,.28); color:white; font-size:1.18rem; font-weight:900; text-decoration:none; transition:transform 180ms ease,box-shadow 180ms ease; }
+    .whatsapp-button:hover { transform:translateY(-3px) scale(1.07); box-shadow:0 17px 34px rgba(37,211,102,.42); }
+    .whatsapp-button:focus-visible { outline:3px solid var(--yellow); outline-offset:4px; }
+    .whatsapp-caption { color:var(--blush) !important; font-size:.92rem !important; font-weight:700; }
+    .burst { position:absolute; width:9px; height:9px; border-radius:50%; background:var(--yellow); pointer-events:none; animation:burst 900ms ease-out forwards; }
+    @keyframes twinkle { 0%,100% { opacity:.25; transform:scale(.8); } 50% { opacity:1; transform:scale(1.2); } }
+    @keyframes float { from { transform:translateY(0) rotate(0); opacity:0; } 10%,80% { opacity:.7; } to { transform:translateY(-115vh) rotate(22deg); opacity:0; } }
+    @keyframes appear { from { opacity:0; transform:translateY(28px) scale(.93); } to { opacity:1; transform:translateY(0) scale(1); } }
+    @keyframes beat { 0%,100% { transform:scale(1); } 45% { transform:scale(1.08); } }
+    @keyframes burst { to { opacity:0; transform:translate(var(--dx),var(--dy)) scale(.2); } }
+    @media (max-width:420px) { .page { padding:16px; } .note { border-radius:19px; } .actions { min-height:172px; } .button { min-width:116px; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
   </style>
 </head>
 <body>
   <main class="page" id="page">
-    <div class="stars" id="stars" aria-hidden="true"></div>
+    <div class="sky" id="sky" aria-hidden="true"></div>
     <div class="hearts" id="hearts" aria-hidden="true"></div>
-
     <section class="scene" aria-live="polite">
-      <div class="card intro" id="intro">
-        <div class="content">
-          <p class="eyebrow">Hey&hellip; I made something for you &#10084;&#65039;</p>
-          <h1>Priya baby</h1>
-          <p class="message">Gaana nahi gaya, maan liya meri galti thi&hellip; &#129402; Par itna gussa bhi mat ho na, baby &#10084;&#65039;</p>
-          <p class="tiny">Ab bas ek chhota sa answer de do...</p>
+      <div class="note question-box">
+        <p class="hello">Ek chhota sa sawaal hai...</p>
+        <h1><span class="kuchupuchu">Kuchupuchu,</span> <strong>Sunday</strong> ko free ho kya?</h1>
+        <p class="subtext">Milne aaiye na? Bas aap, main, thodi si baatein aur bahut saari smiles.</p>
+        <div class="actions" id="actions" aria-label="Sunday invitation response">
+          <button class="button yes" id="yesButton" type="button">Haa, free hoon ♡</button>
+          <button class="button no" id="noButton" type="button">Naa</button>
         </div>
+        <p class="convince" id="convince" aria-live="polite"></p>
       </div>
-
-      <div class="actions intro" id="actions" aria-label="Answer buttons">
-        <button class="btn yes" id="yesBtn" type="button">YES, maan gayi &#10084;&#65039;</button>
-        <button class="btn no" id="noBtn" type="button">NO &#128548;</button>
+      <div class="answer" id="answer">
+        <div class="heart-mark" aria-hidden="true">♡</div>
+        <h2>Yay, then Sunday is ours.</h2>
+        <p class="little-line">Apni Sunday date choose karo. ♡</p>
+        <div class="date-options" aria-label="Choose our Sunday date">
+          <button class="date-option" type="button" aria-pressed="true" data-date="ice cream">🍦 Ice cream</button>
+          <button class="date-option" type="button" aria-pressed="false" data-date="momos">🥟 Momos</button>
+          <button class="date-option" type="button" aria-pressed="false" data-date="pani puri">🥣 Pani puri</button>
+        </div>
+        <p class="selection-note" id="selectionNote">Ice cream date fixed, then? ♡</p>
+        <button class="button confirmation-button" id="confirmationButton" type="button">OK, pakka ♡</button>
       </div>
-      <div class="reaction" id="reaction" aria-live="polite"></div>
-
-      <div class="final" id="final">
-        <div class="moon" aria-hidden="true"><span>&#10084;&#65039;</span></div>
-        <h2>maan jane ke liye thank you baby</h2>
-        <p>Ab promise, agli baar gaana bhi hoga aur thoda extra pyaar bhi.</p>
+      <div class="whatsapp-confirmation" id="whatsappConfirmation">
+        <div class="heart-mark" aria-hidden="true">♡</div>
+        <h2>Date fixed. ♡</h2>
+        <p>Ye lo, confirmation WhatsApp pe bhej do.</p>
+        <a class="whatsapp-button" id="whatsappButton" href="https://wa.me/919525982905?text=Haa%2C%20Sunday%20ko%20ice%20cream%20date%20karte%20hain%20%E2%99%A1" target="_blank" rel="noopener" aria-label="Send confirmation on WhatsApp">WA</a>
+        <p class="whatsapp-caption">WhatsApp par confirmation bhejo</p>
       </div>
     </section>
   </main>
-
   <script>
-    const page = document.getElementById("page");
-    const stars = document.getElementById("stars");
-    const hearts = document.getElementById("hearts");
-    const actions = document.getElementById("actions");
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const reaction = document.getElementById("reaction");
-    const final = document.getElementById("final");
-
-    const noLines = [
-      "Arey itna attitude? \uD83E\uDD7A",
-      "NO button bhi darr gaya...",
-      "Pehle maan jao, phir daant lena \uD83D\uDE2D",
-      "Baby please, ek chance? \u2764\uFE0F",
-      "Dekho YES kitna cute lag raha hai..."
+    const page=document.getElementById('page');
+    const sky=document.getElementById('sky');
+    const hearts=document.getElementById('hearts');
+    const actions=document.getElementById('actions');
+    const yesButton=document.getElementById('yesButton');
+    const noButton=document.getElementById('noButton');
+    const convince=document.getElementById('convince');
+    const dateOptions=document.querySelectorAll('.date-option');
+    const selectionNote=document.getElementById('selectionNote');
+    const confirmationButton=document.getElementById('confirmationButton');
+    const whatsappButton=document.getElementById('whatsappButton');
+    let selectedDate='ice cream';
+    let noAttempt=0;
+    const noPositions=[
+      {x:.18,y:.24}, {x:.8,y:.22}, {x:.22,y:.76}, {x:.78,y:.76}, {x:.5,y:.5}
     ];
-
-    function makeStars() {
-      const total = 42;
-      for (let i = 0; i < total; i += 1) {
-        const star = document.createElement("span");
-        star.style.left = `${Math.random() * 100}%`;
-        star.style.top = `${Math.random() * 100}%`;
-        star.style.animationDelay = `${Math.random() * 3.5}s`;
-        star.style.opacity = `${0.25 + Math.random() * 0.75}`;
-        stars.appendChild(star);
+    const messages=[
+      'Arey, ek baar mil lo na... Sunday bhi aapka wait kar raha hai. ♡',
+      'Naa itni jaldi? Main snacks bhi share karunga, pakka.',
+      'Bas thodi der ke liye aa jao. Tumhare bina plan incomplete lagega.',
+      'Dekho na, Haa wala button kitna pyaara sa wait kar raha hai.',
+      'Please kuchupuchu... milna hai aapse. Bahut saari baatein pending hain.'
+    ];
+    function addSky() {
+      for(let i=0;i<46;i+=1) {
+        const star=document.createElement('span');
+        star.style.left=`${Math.random()*100}%`;
+        star.style.top=`${Math.random()*100}%`;
+        star.style.animationDelay=`${Math.random()*3.5}s`;
+        sky.appendChild(star);
       }
-    }
-
-    function makeHearts() {
-      const total = 14;
-      for (let i = 0; i < total; i += 1) {
-        const heart = document.createElement("span");
-        heart.style.left = `${Math.random() * 100}%`;
-        heart.style.animationDelay = `${Math.random() * 9}s`;
-        heart.style.animationDuration = `${7 + Math.random() * 5}s`;
-        heart.style.fontSize = `${14 + Math.random() * 18}px`;
+      for(let i=0;i<13;i+=1) {
+        const heart=document.createElement('span');
+        heart.textContent='♥';
+        heart.style.left=`${Math.random()*100}%`;
+        heart.style.animationDelay=`${Math.random()*8}s`;
+        heart.style.animationDuration=`${8+Math.random()*5}s`;
         hearts.appendChild(heart);
       }
     }
-
-    function moveNoButton() {
-      const area = actions.getBoundingClientRect();
-      const button = noBtn.getBoundingClientRect();
-      const xPadding = Math.max(72, button.width / 2 + 8);
-      const yPadding = Math.max(32, button.height / 2 + 8);
-      const x = xPadding + Math.random() * Math.max(1, area.width - xPadding * 2);
-      const y = yPadding + Math.random() * Math.max(1, area.height - yPadding * 2);
-
-      noBtn.classList.add("is-floating");
-      noBtn.style.setProperty("--no-x", `${x}px`);
-      noBtn.style.setProperty("--no-y", `${y}px`);
-      reaction.textContent = noLines[Math.floor(Math.random() * noLines.length)];
-      reaction.classList.add("show");
+    function moveNo() {
+      const area=actions.getBoundingClientRect();
+      const button=noButton.getBoundingClientRect();
+      const halfWidth=button.width/2+8;
+      const halfHeight=button.height/2+8;
+      const spot=noPositions[noAttempt%noPositions.length];
+      noAttempt+=1;
+      const x=Math.min(area.width-halfWidth,Math.max(halfWidth,area.width*spot.x));
+      const y=Math.min(area.height-halfHeight,Math.max(halfHeight,area.height*spot.y));
+      noButton.classList.add('fleeing');
+      noButton.style.setProperty('--x',`${x}px`);
+      noButton.style.setProperty('--y',`${y}px`);
+      convince.textContent=messages[Math.floor(Math.random()*messages.length)];
+      convince.classList.add('show');
     }
-
-    function burstHearts() {
-      const rect = final.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      for (let i = 0; i < 30; i += 1) {
-        const spark = document.createElement("span");
-        const angle = (Math.PI * 2 * i) / 30;
-        const distance = 80 + Math.random() * 130;
-        spark.className = "spark";
-        spark.style.left = `${centerX}px`;
-        spark.style.top = `${centerY}px`;
-        spark.style.setProperty("--sx", `${Math.cos(angle) * distance}px`);
-        spark.style.setProperty("--sy", `${Math.sin(angle) * distance}px`);
-        spark.style.background = i % 3 === 0 ? "var(--gold)" : "var(--rose)";
-        page.appendChild(spark);
-        setTimeout(() => spark.remove(), 900);
+    function makeBurst() {
+      for(let i=0;i<30;i+=1) {
+        const piece=document.createElement('span');
+        const angle=(Math.PI*2*i)/30;
+        const distance=85+Math.random()*135;
+        piece.className='burst';
+        piece.style.left='50%';
+        piece.style.top='50%';
+        piece.style.background=i%2?'var(--pink)':'var(--yellow)';
+        piece.style.setProperty('--dx',`${Math.cos(angle)*distance}px`);
+        piece.style.setProperty('--dy',`${Math.sin(angle)*distance}px`);
+        page.appendChild(piece);
+        setTimeout(()=>piece.remove(),950);
       }
     }
-
-    function acceptApology() {
-      reaction.classList.remove("show");
-      page.classList.add("accepted");
-      yesBtn.disabled = true;
-      noBtn.disabled = true;
-      setTimeout(burstHearts, 430);
-    }
-
-    noBtn.addEventListener("mouseenter", moveNoButton);
-    noBtn.addEventListener("focus", moveNoButton);
-    noBtn.addEventListener("click", moveNoButton);
-    noBtn.addEventListener("touchstart", (event) => {
-      event.preventDefault();
-      moveNoButton();
-    }, { passive: false });
-    yesBtn.addEventListener("click", acceptApology);
-
-    makeStars();
-    makeHearts();
+    noButton.addEventListener('pointerenter',moveNo);
+    noButton.addEventListener('focus',moveNo);
+    noButton.addEventListener('pointerdown',(event)=>{event.preventDefault();moveNo();});
+    yesButton.addEventListener('click',()=>{page.classList.add('accepted');makeBurst();});
+    confirmationButton.addEventListener('click',()=>{page.classList.add('confirming');makeBurst();});
+    dateOptions.forEach((option)=>{
+      option.addEventListener('click',()=>{
+        selectedDate=option.dataset.date;
+        dateOptions.forEach((item)=>item.setAttribute('aria-pressed','false'));
+        option.setAttribute('aria-pressed','true');
+        selectionNote.textContent=`${selectedDate.charAt(0).toUpperCase()+selectedDate.slice(1)} date fixed, then? ♡`;
+        whatsappButton.href=`https://wa.me/919525982905?text=${encodeURIComponent(`Haa, Sunday ko ${selectedDate} date karte hain ♡`)}`;
+      });
+    });
+    addSky();
   </script>
 </body>
 </html>
